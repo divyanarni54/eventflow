@@ -7,8 +7,14 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Root Route
+app.get("/", (req, res) => {
+  res.send("EventFlow Backend Running Successfully 🚀");
+});
+
+// MongoDB URI
 const MONGO_URI =
-  "mongodb+srv://event_user:Aswitha2425@cluster2.indboir.mongodb.net/?appName=Cluster2"
+  "mongodb+srv://event_user:Aswitha2425@cluster2.indboir.mongodb.net/eventflowdb?retryWrites=true&w=majority";
 
 // MongoDB Connection
 mongoose
@@ -40,7 +46,7 @@ const activitySchema = new mongoose.Schema(
 
 const Activity = mongoose.model("Activity", activitySchema);
 
-// GET ALL
+// GET ALL ACTIVITIES
 app.get("/api/activity", async (req, res) => {
   try {
     const activities = await Activity.find().sort({
@@ -73,7 +79,7 @@ app.post("/api/activity", async (req, res) => {
   }
 });
 
-// SEARCH USER
+// SEARCH ACTIVITY
 app.get("/api/activity/search/:user", async (req, res) => {
   try {
     const activities = await Activity.find({
@@ -91,7 +97,7 @@ app.get("/api/activity/search/:user", async (req, res) => {
   }
 });
 
-// DELETE
+// DELETE ACTIVITY
 app.delete("/api/activity/:id", async (req, res) => {
   try {
     const deleted = await Activity.findByIdAndDelete(
@@ -114,7 +120,8 @@ app.delete("/api/activity/:id", async (req, res) => {
   }
 });
 
-const PORT = 5000;
+// IMPORTANT FOR RENDER
+const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
